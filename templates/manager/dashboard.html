@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block menu %}
+    <!--MANAGER DASHBOARD NAVIGATION LINK-->
+    <a href="/manager" class="active">Dashboard</a>
+    <!--EMPLOYEES LIST PAGE LINK-->
+    <a href="/manager/employees">Employees</a>
+    <!--EXPORT CSV PAGE LINK-->
+    <a href="/manager/export">Export CSV</a>
+{% endblock %}
+{% block content %}
+
+<!--MAIN BAR OF THE MANAGER DASHBOARD-->
+<div class="container-fluid px-4">
+
+    <!--FILTERS DEPENDENT ON DAYS SELECTED-->
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <h5 class="fw-bold text-white mb-0 me-2">Period:</h5>
+        <!--7 DAYS-->
+        <a href="/manager?days=7" class="btn btn-sm rounded-pill px-4 fw-bold {{ 'btn-light' if days=='7' else 'btn-dark' }}"> 7 Days </a>
+        <!--14 DAYS-->
+        <a href="/manager?days=14" class="btn btn-sm rounded-pill px-4 fw-bold {{ 'btn-light' if days=='14' else 'btn-dark' }}"> 14 Days </a>
+        <!--ALL TIME--> <!--SINCE 30+ DAYS IS THE DEFAULT I DECIVED TO MARK IT AS ALL TIME-->
+        <a href="/manager?days=30+" class="btn btn-sm rounded-pill px-4 fw-bold {{ 'btn-light' if days=='30+' else 'btn-dark' }}"> All Time </a>
+    </div>
+
+    <!--STATUS CARDS ROW-->
+    <div class="row g-4 mb-4">
+        <!--NEW CUSTOMERS CARD-->
+        <div class="col-md-3">
+            <div class="p-4 rounded-4 h-100 text-center" style="background: rgba(255,255,255,0.15);">
+                <i class="fas fa-user-plus fa-2x text-info mb-2"></i>
+                <h6 class="text-white opacity-75">New Customers</h6>
+                <h2 class="fw-bold text-white mb-0">{{ stats.new }}</h2>
+                <small class="text-white opacity-50">in selected period</small>
+            </div>
+        </div>
+
+        <!--INTERACTIONS CARD-->
+        <div class="col-md-3">
+            <div class="p-4 rounded-4 h-100 text-center" style="background: rgba(255,255,255,0.15);">
+                <i class="fas fa-comments fa-2x text-warning mb-2"></i>
+                <h6 class="text-white opacity-75">Interactions</h6>
+                <h2 class="fw-bold text-white mb-0">{{ stats.interactions }}</h2>
+                <small class="text-white opacity-50">in selected period</small>
+            </div>
+        </div>
+
+        <!--TOTAL ACTIVE CARD-->
+        <div class="col-md-3">
+            <div class="p-4 rounded-4 h-100 text-center" style="background: rgba(255,255,255,0.15);">
+                <i class="fas fa-users fa-2x text-success mb-2"></i>
+                <h6 class="text-white opacity-75">Total Active</h6>
+                <h2 class="fw-bold text-white mb-0">{{ stats.active }}</h2>
+                <small class="text-white opacity-50">Total Database</small>
+            </div>
+        </div>
+
+        <!--AT RISK CARD-->
+        <div class="col-md-3">
+            <div class="p-4 rounded-4 h-100 text-center" style="background: rgba(255,255,255,0.15);">
+                <i class="fas fa-exclamation-triangle fa-2x text-danger mb-2"></i>
+                <h6 class="text-white opacity-75">At Risk</h6>
+                <h2 class="fw-bold text-white mb-0">{{ stats.risk }}</h2>
+                <small class="text-white opacity-50">No recent response</small>
+            </div>
+        </div>
+    </div>
+
+    <!--CONTACTS PER EMPLOYEE TABLE-->
+    <div class="row">
+        <div class="col-12">
+            <div class="p-4 rounded-4" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);">
+                <!--TABLE TITLE-->
+                <h5 class="fw-bold text-center mb-4" style="color: #4527a0;">Contacts per Employee</h5>
+                
+                <!--TABLE WRAPPER-->
+                <div class="table-responsive">
+                    <table class="table text-white" style="--bs-table-bg: transparent;">
+                        <!--HEADER-->
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.3);">
+                                <th style="text-align: left;">Name</th>
+                                <th class="text-center">Total Interactions</th> <!--COULD NOT FIND A WAY TO ALIGN WITH THE TITLE SO I GAVE UP-->
+                                <th class="text-end">New Customers Added</th>
+                            </tr>
+                        </thead>
+
+                        <!--BODY-->
+                        <tbody>
+                            <!--LOOP TO GET EMPLOYEES-->
+                            {% for e in employees %}
+                            <tr>
+                                <!--NAME-->
+                                <td class="fw-bold py-3">{{ e.username }}</td>
+                                <!--TOTAL INTERACTIONS-->
+                                <td class="text-center py-3">{{ e.total }}</td>
+                                <!--NEW CUSTOMERS ADDED-->
+                                <td class="text-end py-3">{{ e.new }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

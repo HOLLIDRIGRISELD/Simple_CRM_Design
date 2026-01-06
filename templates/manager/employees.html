@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block menu %}
+    <!--MANAGER DASHBOARD LINK-->
+    <a href="/manager">Dashboard</a>
+    <!--EMPLOYEES PAGE LINK-->
+    <a href="/manager/employees" class="active">Employees</a>
+    <!--EXPORT CSV PAGE LINK-->
+    <a href="/manager/export">Export CSV</a>
+{% endblock %}
+{% block content %}
+
+<!--MAIN SHEET CONTAINER-->
+<div class="container-fluid px-4">
+    <!--TITLE-->
+    <h4 class="mb-4 fw-bold text-white">Employee Management</h4>
+
+    <!--SEARCH BAR AND EMPLOYEE COUNTER-->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <!--SEARCH FORM USING GET-->
+        <form action="/manager/employees" method="GET" class="search-bar" style="width: 100%; max-width: 400px;">
+            <i class="fas fa-search text-secondary"></i>
+            <input type="text" name="q" placeholder="Search employees..." value="{{ request.args.get('q', '') }}" autocomplete="off">
+        </form>
+
+        <!--DISPLAY NUMBER OF EMPLOYEES-->
+        <div class="text-white opacity-50 small">
+            Showing {{ employees|length }} Employees
+        </div>
+    </div>
+
+    <!--EMPLOYEES TABLE-->
+    <div class="p-4 rounded-4" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1);">
+        <table class="glass-table">
+            <!--HEADERS-->
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+
+            <!--TABLE BODY-->
+            <tbody>
+                <!--LOOP TO GET EMPLOYEES-->
+                {% for emp in employees %}
+                <tr>
+                    <!--EMPLOYEE NAME-->
+                    <td class="fw-bold">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle bg-white text-primary d-flex align-items-center justify-content-center fw-bold" style="width: 35px; height: 35px;">
+                                {{ emp.username[0]|upper }}
+                            </div>
+                            {{ emp.username }}
+                        </div>
+                    </td>
+                    <!--EMAIL-->
+                    <td class="opacity-75">{{ emp.email }}</td>
+                    <!--PHONE-->
+                    <td class="opacity-75">{{ emp.phone }}</td>
+                    <!--STATUS-->
+                    <td>
+                        <span class="badge rounded-pill {{ 'bg-success' if emp.status=='active' else 'bg-danger' }}">
+                            {{ emp.status|capitalize }}
+                        </span>
+                    </td>
+
+                    <!--VIEW STATUS BUTTON-->
+                    <td class="text-end">
+                        <a href="/manager/employee/{{ emp.id }}" class="btn btn-sm btn-light rounded-pill px-3 fw-bold transition-hover"> View Stats </a>
+                    </td>
+                </tr>
+
+                <!--NO EMPLOYEES FOUND MESSAGE-->
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center py-4 text-white opacity-50">
+                        No employees found matching "{{ request.args.get('q') }}".
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

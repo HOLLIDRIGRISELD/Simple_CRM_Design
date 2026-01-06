@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block menu %}
+    <!--EMPLOYEE DASHBOARD LINK-->
+    <a href="/employee">Dashboard</a>
+    <!--CUSTOMERS PAGE LINK-->
+    <a href="/customers">Customers</a>
+    <!--STATISTICS PAGE LINK-->
+    <a href="/employee/statistics">Statistics</a>
+    <!--SUBPAGE LINK-->
+    <span class="opacity-50">/ Edit</span>
+{% endblock %}
+{% block content %}
+
+<!--MAIN SHEET-->
+<div class="row justify-content-center">
+    <!--FORM COLUMNS-->
+    <div class="col-md-6">
+
+        <!--RETURN BUTTON-->
+        <a href="/customers" class="text-white mb-3 d-inline-block">
+            <i class="fas fa-arrow-left fa-2x"></i>
+        </a>
+
+    
+        <!--EDIT FORM CARD-->
+        <div class="p-5" style="background: rgba(0,0,0,0.2); border-radius: 30px;">
+            <!--TITLE-->
+            <h3 class="mb-4 fw-bold">Edit Customer</h3>
+            
+            <!--EDIT CUSTOMER USING POST-->
+            <form method="POST">
+                <!--FIRST AND LAST NAME-->
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <label class="ms-3 mb-1 small opacity-75">First Name</label>
+                        <input type="text" name="first_name" value="{{ c.first_name }}" class="form-control" required>
+                    </div>
+                    <div class="col-6">
+                        <label class="ms-3 mb-1 small opacity-75">Last Name</label>
+                        <input type="text" name="last_name" value="{{ c.last_name }}" class="form-control" required>
+                    </div>
+                </div>
+                <!--EMAIL-->
+                <label class="ms-3 mb-1 small opacity-75">Email</label>
+                <input type="email" name="email" value="{{ c.email }}" class="form-control mb-3" required>
+                <!--PHONE-->
+                <label class="ms-3 mb-1 small opacity-75">Phone</label>
+                <input type="text" name="phone" value="{{ c.phone }}" class="form-control mb-3" required>
+                <!--CATEGORY AND STATUS-->
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <!--CATEGORY SELECTION-->
+                        <label class="ms-3 mb-1 small opacity-75">Category</label>
+                        <select name="category" class="form-select">
+                            <option value="Lead" {{ 'selected' if c.category=='Lead' }}>Lead</option>
+                            <option value="Active" {{ 'selected' if c.category=='Active' }}>Active</option>
+                            <option value="Inactive" {{ 'selected' if c.category=='Inactive' }}>Inactive</option>
+                            <option value="Cancelled" {{ 'selected' if c.category=='Cancelled' }}>Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <!--ACCOUNT STATUS SELECTION-->
+                        <label class="ms-3 mb-1 small opacity-75">Account Status</label>
+                        <select name="status" class="form-select">
+                            <option value="active" {{ 'selected' if c.status=='active' }}>Active</option>
+                            <option value="disabled" {{ 'selected' if c.status=='disabled' }}>Disabled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!--CANCEL AND SAVE BUTTONS-->
+                <div class="d-flex justify-content-between">
+                    <a href="/customers" class="btn-glass-danger">Cancel</a>
+                    <button class="btn-glass-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

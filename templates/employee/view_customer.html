@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% block menu %}
+    <!--EMPLOYEE DASHBOARD LINK-->
+    <a href="/employee">Dashboard</a>
+    <!--CUSTOMERS PAGE LINK-->
+    <a href="/customers" class="active">Customers</a>
+    <!--STATISTICS PAGE LINK-->
+    <a href="/employee/statistics">Statistics</a>
+{% endblock %}
+{% block content %}
+
+<!--MAIN SHEET-->
+<div class="row justify-content-center">
+    <!--RETURN BUTTON-->
+    <div class="col-12 mb-3">
+        <a href="/customers" class="text-white text-decoration-none transition-hover d-inline-flex align-items-center gap-2">
+            <i class="fas fa-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <!--INTERACTION LOG AND HISTORY-->
+    <div class="col-md-8">
+
+        <!--NEW INTERACTION FROM-->
+        <div class="p-4 rounded-4 mb-4" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);">
+            <h5 class="fw-bold mb-3 text-white"><i class="fas fa-plus-circle me-2"></i>Log New Interaction</h5>
+            <form action="/interaction/add/{{ c.id }}" method="POST">
+                <div class="row g-3">
+
+                    <!--INTERACTION TYPE-->
+                    <div class="col-md-4">
+                        <select name="type" class="form-select">
+                            <option value="Call">Call</option>
+                            <option value="Email">Email</option>
+                            <option value="Meeting">Meeting</option>
+                            <option value="Note">Note</option>
+                        </select>
+                    </div>
+
+                    <!--INTERACTION NOTES-->
+                    <div class="col-md-8">
+                        <input type="text" name="notes" class="form-control" placeholder="Write a summary..." required>
+                    </div>
+
+                    <!--RESPONDED CHECKBOX AND SUBMIT BUTTON-->
+                    <div class="col-12 d-flex justify-content-between align-items-center">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="responded" id="respCheck" checked>
+                            <label class="form-check-label text-white small" for="respCheck">
+                                Customer Responded?
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-glass-primary btn-sm">Save Log</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!--TITLE-->
+        <h5 class="fw-bold text-white mb-3 ps-2">Interaction History</h5>
+
+        <!--LIST-->
+        <div class="p-4 rounded-4" style="background: rgba(0,0,0,0.2); max-height: 500px; overflow-y: auto;">
+            {% if logs %}
+                {% for log in logs %}
+                <!--ENTRIES-->
+                <div class="mb-3 pb-3 border-bottom border-white border-opacity-10">
+                    <!--TYPE AND DATE-->
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="badge {{ 'bg-info' if log.type=='Email' else 'bg-primary' }} rounded-pill">{{ log.type }}</span>
+                        <small class="text-white opacity-50">{{ log.date }}</small>
+                    </div>
+                    <!--NOTES-->
+                    <p class="text-white mb-1 ms-1">{{ log.notes }}</p>
+                    <!--BADGE FOR NO RESPONSE IF CUSTOMER DID NOT RESPOND-->
+                    {% if log.responded == 'no' %}
+                        <span class="badge bg-danger rounded-pill" style="font-size: 0.7rem;">No Response</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+            {% else %}
+                <!--MESSAGE WHEN NO INTERACTIONS LOGGED-->
+                <div class="text-center opacity-50 text-white py-4">No interactions logged yet.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!--CUSTOMER DETAILS AND ACTIVITY SUMMARY-->
+    <div class="col-md-4">
+        <div class="p-4 rounded-4 h-100" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);">
+
+            <!--CUSTOMER INFO-->
+            <div class="text-center mb-4">
+                <i class="fas fa-user-circle fa-4x text-white mb-3"></i>
+                <h3 class="fw-bold text-white">{{ c.first_name }} {{ c.last_name }}</h3>
+                <span class="badge-status {{ 'status-active' if c.status=='active' else 'status-disabled' }}">
+                    {{ c.status|upper }}
+                </span>
+            </div>
+
+            <hr class="border-white opacity-25">
+
+            <!--EMAIL AND PHONE-->
+            <div class="mb-3">
+                <small class="text-white opacity-75 d-block">Email</small>
+                <span class="fw-bold text-white">{{ c.email }}</span>
+            </div>
+            <div class="mb-3">
+                <small class="text-white opacity-75 d-block">Phone</small>
+                <span class="fw-bold text-white">{{ c.phone }}</span>
+            </div>
+
+            <!--CATEGORY-->
+            <div class="mb-4">
+                <small class="text-white opacity-75 d-block">Category</small>
+                <span class="badge-status {{ 'cat-active' if c.category=='Active' else 'cat-lead' }}">
+                    {{ c.category }}
+                </span>
+            </div>
+
+            <hr class="border-white opacity-25">
+
+            <!--ACTIVITY-->
+            <h6 class="fw-bold text-white mb-3">Activity Summary</h6>
+            <ul class="list-unstyled text-white">
+                <li class="mb-2 d-flex justify-content-between">
+                    <span>Total Logs:</span>
+                    <span class="fw-bold">{{ stats.total }}</span>
+                </li>
+                <li class="mb-2 d-flex justify-content-between">
+                    <span>No Responses:</span>
+                    <span class="fw-bold text-danger">{{ stats.no_resp }}</span>
+                </li>
+                <li class="mb-2 d-flex justify-content-between">
+                    <span>Response Rate:</span>
+                    <span class="fw-bold {{ 'text-success' if stats.rate > 50 else 'text-warning' }}">{{ stats.rate }}%</span>
+                </li>
+            </ul>
+
+            <!--LOYAL CUSTOMER BADGE-->
+            {% if stats.loyal %}
+            <div class="mt-4 text-center p-2 rounded-3" style="background: gold; color: black; font-weight: bold;">
+                <i class="fas fa-crown me-2"></i> Loyal Customer
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

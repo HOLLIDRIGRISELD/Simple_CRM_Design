@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block menu %}
+    <!--ADMIN DASHBOARD NAVIGATION LINK-->
+    <a href="/admin" class="nav-link-custom active">Dashboard</a>
+{% endblock %}
+{% block content %}
+
+
+<!--BAR OF SEARCH, FILTERS, AND ACTIONS-->
+<div class="d-flex justify-content-between align-items-center mb-4 px-2">
+    
+    <!--LEFT FOR SEARCH AND FILTERS-->
+    <div class="d-flex align-items-center gap-4" style="flex-grow: 1;">
+        
+        <!--SEARCH USING GET METHOD-->
+        <form action="/admin" method="GET" class="search-bar" style="max-width: 350px;">
+            <i class="fas fa-search text-secondary"></i>
+            <input type="text" name="q" placeholder="Search users..." value="{{ request.args.get('q', '') }}" autocomplete="off">
+        </form>
+
+        <!--FILTER BUTTONS-->
+        <div class="d-flex align-items-center gap-2">
+            <!--FILTER LABEL-->
+            <span class="fw-bold" style="color: #4a148c; font-size: 1.1rem; white-space: nowrap;">Filter By:</span>
+            <!--BY ROLE-->
+            <a href="/admin?sort=role" class="btn btn-sm rounded-pill px-3 fw-bold {{ 'btn-light' if request.args.get('sort') == 'role' else 'btn-dark' }}"> Role </a>
+            <!--BY NAME-->
+            <a href="/admin?sort=name" class="btn btn-sm rounded-pill px-3 fw-bold {{ 'btn-light' if request.args.get('sort') == 'name' else 'btn-dark' }}"> Name </a>
+            <!--BY STATUS-->
+            <a href="/admin?sort=status" class="btn btn-sm rounded-pill px-3 fw-bold {{ 'btn-light' if request.args.get('sort') == 'status' else 'btn-dark' }}"> Status </a>
+
+            <!--CLEAN FILTERS BUTTON-->
+            {% if request.args.get('sort') or request.args.get('q') %}
+            <a href="/admin" class="text-danger ms-2" title="Clear Filters">
+                <i class="fas fa-times-circle"></i>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!--RIGHT FOR ADD USER ACTION-->
+    <div class="text-end">
+        <a href="/admin/add_user" class="text-dark text-decoration-none d-flex align-items-center gap-2 transition-hover">
+            <span class="small fw-bold">Add User</span>
+            <i class="fas fa-plus-circle fa-2x text-black"></i>
+        </a>
+    </div>
+</div>
+
+
+<!--USER TABLER-->
+<div class="p-4 rounded-4" style="background: rgba(255,255,255,0.1);">
+    <table class="glass-table">
+        <!--HEADER-->
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+
+        <!--BODY-->
+        <tbody>
+            <!--LOOP TO DISPLAY USERS-->
+            {% for u in users %}
+            <tr>
+                <!--USERNAME-->
+                <td class="fw-bold">{{ u.username }}</td>
+                <!--EMAIL-->
+                <td>{{ u.email }}</td>
+                <!--PHONE-->
+                <td>{{ u.phone }}</td>
+                <!--ROLE-->
+                <td>{{ u.role|capitalize }}</td>
+                <!--STATUS-->
+                <td>
+                    <span class="badge-status {{ 'status-active' if u.status=='active' else 'status-disabled' }}">
+                        {{ u.status|capitalize }}
+                    </span>
+                </td>
+                <!--ACTION EDIT USER BUTTON-->
+                <td class="text-end">
+                    <a href="/admin/edit_user/{{ u.id }}" class="transition-hover" style="color: #4a148c;" title="Edit User">
+                        <i class="fas fa-pen fa-lg"></i>
+                    </a>
+                </td>
+            </tr>
+
+            <!--DISPLAY MESSAGE IF NO USERS EXIST AFTER SEARCHING-->
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center py-4">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

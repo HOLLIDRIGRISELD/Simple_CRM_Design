@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block menu %}
+    <!--EMPLOYEE DASHBOARD LINK-->
+    <a href="/employee">Dashboard</a>
+    <!--CUSTOMERS PAGE LINK-->
+    <a href="/customers">Customers</a>
+    <!--STATISTICS PAGE LINK-->
+    <a href="/employee/statistics">Statistics</a>
+    <!--SUBPAGE LINK-->
+    <span class="opacity-50">/ Add</span>
+{% endblock %}
+{% block content %}
+
+<!--MAIN SHEET-->
+<div class="row justify-content-center">
+    <!--FORM CONTAINER-->
+    <div class="col-md-6">
+        <!--RETURN BUTTON-->
+        <a href="/customers" class="text-white mb-3 d-inline-block">
+            <i class="fas fa-arrow-left fa-2x"></i>
+        </a>
+
+        <!--MAIN FORM-->
+        <div class="p-5" style="background: rgba(0,0,0,0.2); border-radius: 30px;">
+            <!--TITLE-->
+            <h3 class="mb-4 fw-bold">Add New Customer</h3>
+
+            <!--ADD CUSTOMER USING POST METHOD-->
+            <form method="POST">
+                <div class="row">
+                    <!--FIRST NAME-->
+                    <div class="col-6">
+                        <input type="text" name="first_name" class="form-control mb-3" placeholder="First Name" required>
+                    </div>
+                    <!--LAST NAME-->
+                    <div class="col-6">
+                        <input type="text" name="last_name" class="form-control mb-3" placeholder="Last Name" required>
+                    </div>
+                </div>
+                <!--EMAIL-->
+                <input type="email" name="email" class="form-control mb-3" placeholder="Email Address" required>
+                <!--PHONE-->
+                <input type="text" name="phone" class="form-control mb-3" placeholder="Phone Number" required>
+
+
+                <!--SAVE AND CANCEL BUTTONS-->
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="/customers" class="btn-glass-danger">Cancel</a>
+                    <button class="btn-glass-primary">Save Customer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

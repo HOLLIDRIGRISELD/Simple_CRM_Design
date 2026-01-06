@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block menu %}
+    <!--EMPLOYEE DASHBOARD LINK-->
+    <a href="/employee" class="active">Dashboard</a>
+    <!--CUSTOMERS PAGE LINK-->
+    <a href="/customers">Customers</a>
+    <!--STATISTICS PAGE LINK-->
+    <a href="/employee/statistics">Statistics</a>
+{% endblock %}
+{% block content %}
+
+<!--WELCOME MESSAGE TO THE LOGGED-IN USER-->
+<h4 class="mb-4 opacity-75">Welcome, {{ session['name'] }}</h4>
+<div class="row g-5">
+
+    <!--STATUS CARDS-->
+    <div class="col-md-5">
+        <!--CUSTOMERS ADDED TODAY CARD-->
+        <div class="p-4 mb-3 d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.1); border-radius: 50px; border: 1px solid rgba(255,255,255,0.2);">
+            <div>
+                <h6 class="mb-1 fw-bold">Customers Added Today</h6>
+                <h2 class="mb-0 fw-bold">{{ stats['today'] }}</h2>
+            </div>
+            <i class="fas fa-calendar-day fa-3x opacity-50"></i>
+        </div>
+
+        <!--CUSTOMERS ADDED THIS MONTH CARD-->
+        <div class="p-4 mb-3 d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.1); border-radius: 50px; border: 1px solid rgba(255,255,255,0.2);">
+            <div>
+                <h6 class="mb-1 fw-bold">Added This Month</h6>
+                <h2 class="mb-0 fw-bold">{{ stats['month'] }}</h2>
+            </div>
+            <i class="fas fa-calendar-alt fa-3x opacity-50"></i>
+        </div>
+
+        <!--ACTIVE CUSTOMERS CARD-->
+        <div class="p-4 d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.1); border-radius: 50px; border: 1px solid rgba(255,255,255,0.2);">
+            <div>
+                <h6 class="mb-1 fw-bold">Active Customers</h6>
+                <h2 class="mb-0 fw-bold">{{ stats['active'] }}</h2>
+            </div>
+            <i class="fas fa-users fa-3x opacity-50"></i>
+        </div>
+
+    </div>
+
+    <!--RECENT INTERACTIONS TABLE-->
+    <div class="col-md-7">
+        <!--MAIN CONTAINER FOR TABLE-->
+        <div class="h-100 p-4" style="background: rgba(100, 50, 200, 0.3); border-radius: 30px;">
+            <!--TITLE-->
+            <h4 class="mb-4 fw-bold">Recent Interactions</h4>
+            <!--INTERACTIONS TABLE-->
+            <table class="glass-table">
+                <!--HEADER-->
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <!--BODY-->
+                <tbody>
+                    <!--LOOP TO GET INTERACTIONS-->
+                    {% for i in interactions %}
+                    <tr>
+                        <!--NAME-->
+                        <td class="fw-bold">{{ i.first_name }} {{ i.last_name }}</td>
+                        <!--DATE-->
+                        <td>{{ i.date }}</td>
+                        <!--TYPE-->
+                        <td>
+                            {% if i.type == 'Call' %}
+                                <i class="fas fa-phone me-2"></i>
+                            {% elif i.type == 'Email' %}
+                                <i class="fas fa-envelope me-2"></i>
+                            {% else %}
+                                <i class="fas fa-sticky-note me-2"></i>
+                            {% endif %}
+                            {{ i.type }}
+                        </td>
+                        <!--STATUS-->
+                        <td>
+                            <span class="badge-status {{ 'status-active' if i.c_status=='active' else 'status-disabled' }}">
+                                {{ i.c_status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

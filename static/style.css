@@ -1,0 +1,390 @@
+/*===Google Fonts===*/
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+
+/*===CORE COLORS OF THE WEBSITWE===*/
+:root {
+    /*GRADIENTS FOR BACKGROUND AND LOGO*/
+    --bg-gradient: linear-gradient(145deg, #9865d7 0%, #0044ff 100%);
+    --logo-gradient: linear-gradient(180deg, #4315c0, #76139a);
+    --logo-stroke: rgba(119, 51, 51, 0.2);
+
+    /*MAIN COLLORS*/
+    --primary-color: #1a237e;       
+    --primary-hover: #2962ff;       
+    --primary-shadow: rgba(41, 98, 255, 0.4);
+
+    /*ACCENT PURPLE FOR TICKS*/
+    --accent-purple: #6f4bac;       
+
+    /*ERROR MAIN COLORS*/
+    --danger-color: #b71c1c;        
+    --danger-hover: #d50000;        
+    --danger-shadow: rgba(213, 0, 0, 0.4);
+
+    /*BADGE COLORS DEPENDENT ON STATUS */
+    /*ACTIVE STATUS*/
+    --status-success: #2e7d32;      
+    /*LEAD STATUS */
+    --status-info:    #1976d2;      
+    /*PENDING STATUS */
+    --status-warning: #f57f17;      
+    /*DISABLED STATUS */
+    --status-danger:  #c62828;      
+    /*INACTIVE STATUS */
+    --status-neutral: #757575;      
+
+    /*TRANSPARENT BACKGROUND COLORS GLASSLIKE*/
+    --glass-bg: rgba(255, 255, 255, 0.15); 
+    --glass-border: 1px solid rgba(255, 255, 255, 0.2); 
+    --pill-bg: rgba(255, 255, 255, 0.2); 
+    --row-hover-bg: rgba(255, 255, 255, 0.25); 
+    
+    /*TEXT COLORS*/
+    --text-white: #ffffff;          
+    --text-dark: #2c3e50;           
+    --text-muted: rgba(255, 255, 255, 0.8); 
+}
+
+
+/*==MAIN BODY STYLES==*/
+body {
+    background: var(--bg-gradient); 
+    background-attachment: fixed;   
+    font-family: 'Roboto', sans-serif; 
+    color: var(--text-dark);        
+    min-height: 100vh;              
+    margin: 0;                      
+    overflow-x: hidden;             
+}
+
+
+/*==MAIN ANIMATION FOR ALL INTERACTIVE ELEMENTS==*/
+a, button, input, select, .btn-logout, .nav-links a {
+    transition: all 0.3s ease-in-out; 
+}
+
+
+/*==NAVBAR CONTAINER STYLE==*/
+.nav-container {
+    display: flex;          
+    align-items: center;    
+    padding: 20px 40px;     
+    gap: 30px;              
+}
+
+
+/*==CRM LOGO STYLE==*/
+.crm-logo {
+    font-weight: 900;       
+    font-size: 4rem;        
+    background: var(--logo-gradient); 
+    -webkit-background-clip: text; 
+    background-clip: text;  
+    color: transparent;     
+    -webkit-text-stroke: 1px var(--logo-stroke); 
+    text-shadow: 2px 2px 5px rgba(60, 9, 94, 0.283); 
+    letter-spacing: 2px;
+}
+
+
+/*==CUSTOM MADE NAVBAR==*/ /*I DID NOT LIKE THE LOOK OF BOOTSTRAP NAVBAR*/
+.nav-pill {
+    flex-grow: 1;           
+    background: var(--pill-bg); 
+    backdrop-filter: blur(10px); 
+    border: var(--glass-border); 
+    border-radius: 50px;    
+    padding: 10px 30px;     
+    display: flex;          
+    justify-content: space-between; 
+    align-items: center;    
+}
+
+
+/*==NAVBAR LINKS INACTIVE STATE==*/
+.nav-links a {
+    color: var(--text-muted); 
+    text-decoration: none;  
+    font-weight: 700;       
+    font-size: 1.1rem;      
+    margin-right: 25px;     
+}
+
+
+/*==NAVBAR LINKS HOVER EFFECTS==*/
+.nav-links a:hover {
+    color: var(--text-white); 
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9); 
+    transform: translateY(-2px); 
+}
+
+
+/*==NAVBAR LINKS ACTIVE STATE==*/
+.nav-links a.active {
+    color: var(--text-white); 
+    text-shadow: 0 0 10px rgba(255,255,255,0.6); 
+    border-bottom: 2px solid rgba(255,255,255,0.5); 
+    padding-bottom: 2px;    
+}
+
+
+/*==LOGOUT BUTTON STYLE==*/
+.btn-logout {
+    background: var(--primary-color); 
+    color: var(--text-white); 
+    text-decoration: none;  
+    padding: 8px 25px;      
+    border-radius: 20px;    
+    font-weight: bold;      
+    display: inline-flex;   
+    align-items: center;    
+    gap: 10px;              
+    border: 1px solid rgba(255,255,255,0.3); 
+}
+
+
+/*==LOGOUT BUTTON HOVER EFFECT==*/
+.btn-logout:hover {
+    background: var(--primary-hover); 
+    box-shadow: 0 0 15px var(--primary-shadow); 
+    transform: scale(1.05); 
+    border-color: var(--text-white); 
+}
+
+
+/*==MAIN WORK SHEET==*/
+.main-sheet {
+    background: var(--glass-bg); 
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px); 
+    border: var(--glass-border); 
+    border-radius: 30px;    
+    margin: 0 40px 40px 40px; 
+    padding: 40px;          
+    min-height: 80vh;       
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+    position: relative;     
+    color: var(--text-white);  
+}
+
+
+/*==INPUT STYLE==*/
+.form-control, .form-select {
+    background: rgba(240, 240, 240, 0.9) !important; 
+    border: none;           
+    border-radius: 30px;    
+    padding: 12px 20px;     
+    color: #333 !important; 
+}
+
+
+/*==INPUT HOVER EFFECT==*/
+.form-control:hover, .form-select:hover {
+    background: #ffffff !important; 
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5); 
+    transform: scale(1.01); 
+}
+
+
+/*==INPUT FOCUS EFFECT==*/
+.form-control:focus {
+    transform: scale(1.02); 
+    box-shadow: 0 0 7px rgba(255, 255, 255, 0.6); 
+}
+
+
+/*==MAIN SEARCH BAR STYLE==*/
+.search-bar {
+    background: rgba(255,255,255,0.8); 
+    border-radius: 30px;    
+    padding: 8px 20px;      
+    display: flex;          
+    align-items: center;    
+    width: 100%;            
+    max-width: 400px;       
+}
+
+
+/*==SEARCH BAR INPUT STYLE==*/
+.search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    margin-left: 10px;      
+}
+
+
+/*==MAIN TABLE STYLE==*/
+.glass-table {
+    width: 100%;            
+    border-collapse: separate; 
+    border-spacing: 0 10px; 
+    color: var(--text-white); 
+}
+
+
+/*==TABLE HEADER STYLE==*/
+.glass-table th {
+    text-transform: uppercase; 
+    font-size: 0.9rem;      
+    color: rgba(255,255,255,0.7); 
+    padding: 15px;          
+    border-bottom: 1px solid rgba(255,255,255,0.1); 
+}
+
+
+/*==TABLE CELL STYLE==*/
+.glass-table td {
+    background: rgba(255,255,255,0.05); 
+    padding: 15px;
+    vertical-align: middle; 
+}
+
+
+/*==TABLE ROW HOVER EFFECT==*/
+.glass-table tr {
+    transition: background 0.2s ease; 
+}
+
+/*==HOVER EFFECT FOR TABLE ROWS==*/
+.glass-table tr:hover td {
+    background: var(--row-hover-bg) !important; 
+    cursor: pointer;        
+    backdrop-filter: blur(20px); 
+}
+
+
+/*==ROUND FIRST AND LAST CELLS==*/
+.glass-table tr td:first-child { border-top-left-radius: 15px; border-bottom-left-radius: 15px; } 
+.glass-table tr td:last-child { border-top-right-radius: 15px; border-bottom-right-radius: 15px; } 
+
+
+/*==ACTIONS ICON HOVER EFFECT==*/
+.glass-table tr:hover td a i, .glass-table tr:hover td button i {
+    color: var(--text-white); 
+    filter: drop-shadow(0 0 5px white); 
+}
+
+
+/*==SCALING ICON ON HOVER==*/
+.glass-table td a:hover i {
+    transform: scale(1.3);  
+}
+
+
+/*==BADGE STATUS STYLE==*/
+.badge-status {
+    /* PADDING FOR BADGE */
+    padding: 5px 15px;      
+    /* ROUNDED BADGE */
+    border-radius: 20px;    
+    /* SMALL FONT SIZE */
+    font-size: 0.85rem;     
+    /* BOLD TEXT */
+    font-weight: bold;      
+    /* WHITE TEXT */
+    color: var(--text-white); 
+}
+
+
+/*==STATUS COLORS==*/
+.status-active { background: var(--status-success); } 
+.status-disabled { background: var(--status-danger); } 
+
+
+/*==CATEGORY COLORS==*/
+.cat-lead { background: var(--status-info); }       
+.cat-active { background: var(--status-success); }  
+.cat-inactive { background: var(--status-neutral); } 
+.cat-cancelled { background: var(--status-danger); } 
+
+
+/*==TOGGLE SWITCH STYLE==*/ /*CUSTOM MADE, DID NOT LIKE BOOTSRAPS*/
+.toggle-switch {
+    width: 40px;            
+    height: 20px;           
+    background: rgba(0,0,0,0.4); 
+    border-radius: 20px;    
+    position: relative;     
+    display: inline-block;  
+}
+
+
+/*==HOVER EFFECT FOR TOGGLE SWITCH==*/
+.toggle-switch:hover {
+    filter: brightness(1.2); 
+    cursor: pointer;        
+}
+
+
+/*==ACTIVE TOGGLE COLOR==*/
+.toggle-switch.on { background: var(--accent-purple); } 
+
+
+/*==TOGGLE SWITCH==*/
+.toggle-switch::after {
+    content: '';            
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px; 
+    background: white;
+    border-radius: 50%;     
+}
+
+
+/*==MOVE SWITCH WHEN ON==*/
+.toggle-switch.on::after { left: 22px; } 
+
+
+/*==BUTTONS==*/
+.btn-glass-primary {
+    background: var(--primary-color); 
+    color: var(--text-white); 
+    border: 1px solid rgba(255,255,255,0.2); 
+    border-radius: 30px;    
+    padding: 10px 30px;     
+    font-weight: bold;      
+}
+
+
+/*==BUTTON HOVER EFFECT==*/
+.btn-glass-primary:hover {
+    background: var(--primary-hover); 
+    box-shadow: 0 5px 15px var(--primary-shadow); 
+    transform: translateY(-3px); 
+    border-color: var(--text-white); 
+}
+
+
+/*==BUTTON ACTIVE EFFECT ON CLICK==*/
+.btn-glass-primary:active {
+    transform: translateY(0px); 
+}
+
+
+/*==ERROR BUTTON STYLE==*/
+.btn-glass-danger {
+    background: var(--danger-color); 
+    color: var(--text-white); 
+    border-radius: 30px;    
+    padding: 10px 30px;     
+    font-weight: bold;      
+    border: none;           
+}
+
+
+/*==ERROR BUTTON HOVER EFFECT==*/
+.btn-glass-danger:hover {
+    background: var(--danger-hover);
+    box-shadow: 0 5px 15px var(--danger-shadow); 
+    transform: translateY(-3px); 
+}
+
+
+/*==HOVER EFFECT FOR TRANSITION ELEMENT==*/
+.transition-hover:hover {
+    transform: scale(1.1);  
+    text-shadow: 0 0 10px rgba(74, 12, 118, 0.2); 
+}

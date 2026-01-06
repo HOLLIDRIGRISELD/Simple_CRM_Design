@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block menu %}
+    <!--EMPLOYEE DASHBOARD LINK-->
+    <a href="/employee">Dashboard</a>
+    <!--CUSTOMERS PAGE LINK-->
+    <a href="/customers">Customers</a>
+    <!--CURRENT PAGE INDICATOR FOR STATISTICS-->
+    <a href="/employee/statistics" class="active">Statistics</a>
+{% endblock %}
+{% block content %}
+
+<!--PAGE TITLE-->
+<h4 class="mb-4 fw-bold text-white">Employee Statistics</h4>
+
+<!--MAIN SHET-->
+<div class="row h-100">
+
+    <!--STATUS CARDS ON THE LEFT SIDE-->
+    <div class="col-md-8">
+        <div class="row g-4">
+
+            <!--CUSTOMERS ADDED TODAY CARD-->
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.15);">
+                    <div>
+                        <h6 class="fw-bold mb-1">• Customers Added Today:</h6>
+                        <h2 class="fw-bold mb-0">{{ stats.added_today }}</h2>
+                    </div>
+                    <i class="fas fa-calendar-day fa-3x opacity-50"></i>
+                </div>
+            </div>
+
+            <!--ACTIVE CUSTOMERS CARD-->
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.15);">
+                    <div>
+                        <h6 class="fw-bold mb-1">• Active Customers:</h6>
+                        <h2 class="fw-bold mb-0">{{ stats.active }}</h2>
+                    </div>
+                    <i class="fas fa-user-check fa-3x opacity-50"></i>
+                </div>
+            </div>
+
+            <!--CUSTOMERS ADDED THIS MONTH CARD-->
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.15);">
+                    <div>
+                        <h6 class="fw-bold mb-1">• Added This Month:</h6>
+                        <h2 class="fw-bold mb-0">{{ stats.added_month }}</h2>
+                    </div>
+                    <i class="fas fa-calendar-alt fa-3x opacity-50"></i>
+                </div>
+            </div>
+
+            <!--CUSTOMERS DISABLED CARD-->
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.15);">
+                    <div>
+                        <h6 class="fw-bold mb-1">• Customers Disabled:</h6>
+                        <h2 class="fw-bold mb-0">{{ stats.disabled }}</h2>
+                    </div>
+                    <i class="fas fa-user-slash fa-3x opacity-50"></i>
+                </div>
+            </div>
+
+            <!--TOTAL CONTACTS THIS MONTH CARD-->
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.15);">
+                    <div>
+                        <h6 class="fw-bold mb-1">• Total Contacts (Month):</h6>
+                        <h2 class="fw-bold mb-0">{{ stats.contacts_month }}</h2>
+                    </div>
+                    <i class="fas fa-address-book fa-3x opacity-50"></i>
+                </div>
+            </div>
+
+            <!--NO RESPONSE CUSTOMERS CARD-->
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.15);">
+                    <div>
+                        <h6 class="fw-bold mb-1">• "No Response" Customers:</h6>
+                        <h2 class="fw-bold mb-0">{{ stats.no_resp_cust }}</h2>
+                    </div>
+                    <i class="fas fa-comment-slash fa-3x opacity-50"></i>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!--FOLLOW-UPS PANEL-->
+    <div class="col-md-4">
+        <div class="h-100 p-5 rounded-4 text-center d-flex flex-column justify-content-center align-items-center" 
+             style="background: rgba(255,255,255,0.25); border: 2px solid rgba(255,255,255,0.3);">
+            
+            <!--ICON-->
+            <i class="fas fa-bell fa-4x mb-4 text-white"></i>
+            
+            <!--TITLE-->
+            <h4 class="fw-bold mb-2">Follow-Ups</h4>
+            <h4 class="fw-bold mb-4">Needed</h4>
+            
+            <!--NUMBER OF FOLLOW-UPS-->
+            <h1 class="display-1 fw-bold mb-4" style="text-shadow: 0 0 20px rgba(0,0,0,0.2);">{{ stats.follow_ups }}</h1>
+            
+            <!--INFO-->
+            <p class="fw-bold opacity-75">
+                Customers not contacted in<br>
+                <span class="fs-5">14+ days</span>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

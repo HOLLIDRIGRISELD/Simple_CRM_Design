@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block menu %}
+    <!--MANAGER DASHBOARD LINK-->
+    <a href="/manager">Dashboard</a>
+    <!--EMPLOYEES PAGE LINK-->
+    <a href="/manager/employees" class="active">Employees</a>
+    <!--EXPORT CSV PAGE LINK-->
+    <a href="/manager/export">Export CSV</a>
+{% endblock %}
+{% block content %}
+
+<!--MAIN SHEET-->
+<div class="container-fluid px-4">
+
+    <!--RETURN BUTTON-->
+    <div class="mb-4">
+        <a href="/manager/employees" class="text-white text-decoration-none d-inline-flex align-items-center gap-2 mb-2 transition-hover">
+            <i class="fas fa-arrow-left"></i> Back to List
+        </a>
+        <!--EMPLOYEE NAME AND PAGE TITLE-->
+        <h3 class="fw-bold text-white">{{ employee.username }}'s Performance</h3>
+    </div>
+
+    <!--STATUS CARDS ROW-->
+    <div class="row g-4 mb-4">
+        <!--CUSTOMERS ADDED CARD-->
+        <div class="col-md-6">
+            <div class="p-4 rounded-4 d-flex align-items-center justify-content-between" style="background: rgba(255,255,255,0.15);">
+                <div>
+                    <!--TITLE-->
+                    <h6 class="text-white opacity-75">Customers Added</h6>
+                    <!--VALUE-->
+                    <h2 class="fw-bold text-white mb-0">{{ stats.customers }}</h2>
+                </div>
+                <!--ICON-->
+                <i class="fas fa-user-plus fa-3x text-info opacity-50"></i>
+            </div>
+        </div>
+
+        <!--TOTAL INTERACTIONS CARD-->
+        <div class="col-md-6">
+            <div class="p-4 rounded-4 d-flex align-items-center justify-content-between" style="background: rgba(255,255,255,0.15);">
+                <div>
+                    <!--TITLE-->
+                    <h6 class="text-white opacity-75">Total Interactions</h6>
+                    <!--VALUE-->
+                    <h2 class="fw-bold text-white mb-0">{{ stats.interactions }}</h2>
+                </div>
+                <!--ICON-->
+                <i class="fas fa-comments fa-3x text-warning opacity-50"></i>
+            </div>
+        </div>
+    </div>
+
+    <!--RECENT ACTIVITY TABLE-->
+    <div class="p-4 rounded-4" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1);">
+        <!--TITLE-->
+        <h5 class="fw-bold text-white mb-3">Recent Activity Log</h5>
+        <!--WRAPPER-->
+        <table class="glass-table">
+            <!--HEADER-->
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Type</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+
+            <!--BODY-->
+            <tbody>
+                <!--LOOP TO GET ACTIVITY LOGS-->
+                {% for log in activity %}
+                <tr>
+                    <!--DATE-->
+                    <td>{{ log.date }}</td>
+                    <!--CUSTOMER NAME-->
+                    <td class="fw-bold">{{ log.first_name }} {{ log.last_name }}</td>
+                    <!--TYPE OF INTERACTION-->
+                    <td>
+                        <span class="badge rounded-pill {{ 'bg-primary' if log.type=='Call' else 'bg-success' }}">
+                            {{ log.type }}
+                        </span>
+                    </td>
+                    <!--NOTES OR COMMENTS-->
+                    <td class="opacity-75">{{ log.notes }}</td>
+                </tr>
+
+
+                <!--IF ACTIVITY LOGS NOT FOUND SHOW MESSAGE-->
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center py-4 text-white opacity-50">No recent activity found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

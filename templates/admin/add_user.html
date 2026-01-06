@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block menu %}
+    <!--ADMIN DASHBOARD NAVIGATION LINK-->
+    <a href="/admin">Dashboard</a>
+    <!--SUBPAGE LINK-->
+    <span class="text-white opacity-50">/ Add User</span>
+{% endblock %}
+{% block content %}
+
+<!--MAIN SHEET AFTER FORM-->
+<div class="row justify-content-center">
+
+    <!--MAIN FORM COLUMN-->
+    <div class="col-md-6">
+        <div class="p-5" style="background: rgba(0,0,0,0.2); border-radius: 30px;">
+            <!--TITLE-->
+            <h3 class="mb-4 fw-bold text-center">Create New User</h3>
+
+            <!--WRITE USER FORM WITH POST-->
+            <form method="POST">
+                <!--USERNAME-->
+                <input type="text" name="username" class="form-control mb-3" placeholder="Full Name" required>
+                <!--EMAIL-->
+                <input type="email" name="email" class="form-control mb-3" placeholder="Email Address" required>
+                <!--PHONE-->
+                <input type="text" name="phone" class="form-control mb-3" placeholder="Phone Number" required>
+                <!--ROLE-->
+                <select name="role" class="form-select mb-3">
+                    <option value="employee">Employee</option>
+                    <option value="manager">Manager</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <!--PASSWORD-->
+                <input type="password" name="password" class="form-control mb-4" placeholder="Password" required>
+
+                <!--SAVE AND CANCEL BUTTONS-->
+                <div class="d-flex justify-content-between">
+                    <a href="/admin" class="btn-glass-danger">Cancel</a>
+                    <button class="btn-glass-primary">Save User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

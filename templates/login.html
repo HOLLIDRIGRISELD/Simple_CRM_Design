@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block menu %}{% endblock %}
+{% block content %}
+
+
+<!--MAIN LOGIN FORM-->
+<div class="d-flex justify-content-center align-items-center h-100" style="min-height: 60vh;">
+
+    <!--LOGIN SHEET CONTAINER-->
+    <div class="text-center p-5" style="background: rgba(255,255,255,0.1); border-radius: 40px; width: 100%; max-width: 600px; border: 1px solid rgba(255,255,255,0.2);">
+
+        <!--WELCOME HEADING-->
+        <h1 class="mb-5 fw-bold" style="font-size: 5rem; color: #331a7e; text-shadow: 1px 1px 0 rgba(203, 174, 221, 0.4);">
+            WELCOME
+        </h1>
+
+        <!--LOGING USING POST METHOD-->
+        <form method="POST">
+
+            <!--USERNAME AND PASSWORD INPUT FIELDS-->
+            <div class="mb-4 position-relative">
+                <i class="fas fa-user position-absolute text-secondary" style="top: 15px; left: 20px;"></i>
+                <input type="text" name="username" class="form-control ps-5" placeholder="Username" required>
+            </div>
+            <div class="mb-4 position-relative">
+                <i class="fas fa-lock position-absolute text-secondary" style="top: 15px; left: 20px;"></i>
+                <input type="password" name="password" class="form-control ps-5" placeholder="Password" required>
+            </div>
+            
+            <!--FORGOT CREDENTIALS LINK-->
+            <div class="text-start mb-4 ms-2">
+                <!--ALERT MESSAGE LINK-->
+                <a href="#" onclick="alert('Please contact Admin to reset credentials.')" class="text-white small text-decoration-underline">
+                    Forgot Username or Password?
+                </a>
+            </div>
+
+            <!--LOGIN BUTTON-->
+            <button class="btn-glass-primary w-50 py-2 fs-5">
+                Login <i class="fas fa-sign-in-alt ms-2"></i>
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

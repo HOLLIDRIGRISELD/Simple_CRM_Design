@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block menu %}
+    <!--EMPLOYEE DASHBOARD LINK-->
+    <a href="/employee">Dashboard</a>
+    <!--CUSTOMERS PAGE LINK-->
+    <a href="/customers" class="active">Customers</a>
+    <!--STATISTICS PAGE LINK-->
+    <a href="/employee/statistics">Statistics</a>
+{% endblock %}
+{% block content %}
+
+<!--TOP BAR FOR SEARCH, SORT AND ADD CUSTOMER BUTTON-->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <!--LEFT SIDE FOR SEARCH AND SORT-->
+    <div class="d-flex gap-3 w-100">
+
+        <!--SEARCH FUSING GET METHOD-->
+        <form action="/customers" method="GET" class="search-bar">
+            <i class="fas fa-search text-secondary"></i>
+            <input type="text" name="q" placeholder="Search customers..." value="{{ request.args.get('q', '') }}">
+        </form>
+
+        <!--SORTER USING DROPDOWN-->
+        <div class="dropdown">
+            <button class="btn btn-sm btn-outline-light dropdown-toggle rounded-pill px-3" type="button" data-bs-toggle="dropdown">
+                Sort By
+            </button>
+            <!--SORT OPTIONS-->
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="?sort=newest">Newest First</a></li>
+                <li><a class="dropdown-item" href="?sort=oldest">Oldest First</a></li>
+                <li><a class="dropdown-item" href="?sort=name">Name (A-Z)</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!--RIGHT SIDE ADD CUSTOMER BUTTON-->
+    <a href="/customer/add" class="text-white">
+        <i class="fas fa-plus-circle fa-3x"></i>
+    </a>
+</div>
+
+
+<!--CUSTOMERS TABLE WRAPPED-->
+<div style="max-height: 60vh; overflow-y: auto; padding-right: 10px;">
+    <!--CUSTOMERS TABLE-->
+    <table class="glass-table">
+        <!--HEADER-->
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Category</th>
+                <th>Last Contact</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+
+        <!--BODY-->
+        <tbody>
+            <!--LOOP TO GET CUSTOMERS-->
+            {% for c in customers %}
+            <tr>
+                <!--NAME-->
+                <td class="fw-bold" style="cursor: pointer;"  onclick="window.location.href='/customer/view/{{ c.id }}'"> <!--CLICKABLE ROW TO VIEW CUSTOMER-->
+                    {{ c.first_name }} {{ c.last_name }}
+                </td>
+                <!--EMAIL-->
+                <td>{{ c.email }}</td>
+                <!--STATUS-->
+                <td>
+                    <span class="badge-status {{ 'status-active' if c.status=='active' else 'status-disabled' }}">
+                        {{ c.status }}
+                    </span>
+                </td>
+                <!--CATEGORY-->
+                <td>
+                    <span class="badge-status {{ 'cat-active' if c.category=='Active' else 'cat-lead' }}">
+                        {{ c.category }}
+                    </span>
+                </td>
+                <!--CONTACT DATE'-->
+                <td>{{ c.last_int or 'Never' }}</td>
+                <!--EDIT CUSTOMER-->
+                <td class="text-end">
+                    <a href="/customer/edit/{{ c.id }}" class="text-white me-2">
+                        <i class="fas fa-pen"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
